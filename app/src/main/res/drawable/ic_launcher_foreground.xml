@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher foreground: up chevrons inside the 66dp safe zone of a 108dp canvas -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,30L34,50L39,55L54,40L69,55L74,50Z" />
+    <path
+        android:fillColor="#B3FFFFFF"
+        android:pathData="M54,50L34,70L39,75L54,60L69,75L74,70Z" />
+</vector>

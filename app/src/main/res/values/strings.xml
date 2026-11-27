@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HandScroll</string>
+    <string name="tagline">Scroll TikTok with a wave of your hand — no touching the screen.</string>
+
+    <string name="setup_title">Setup</string>
+    <string name="step_camera">1. Camera — needed to see your hand</string>
+    <string name="step_camera_ok">1. Camera — ✓ allowed</string>
+    <string name="step_access">2. Accessibility — needed to swipe for you</string>
+    <string name="step_access_ok">2. Accessibility — ✓ on</string>
+    <string name="step_notif">3. Notifications — shows a Stop button</string>
+    <string name="step_notif_ok">3. Notifications — ✓ allowed</string>
+    <string name="allow">Allow</string>
+    <string name="turn_on">Turn on</string>
+    <string name="restricted_note">Can\'t switch on HandScroll in Accessibility (\"Restricted setting\")? Open App info, tap ⋮ in the top corner, choose \"Allow restricted settings\", then try again.</string>
+    <string name="open_app_info">Open App info</string>
+
+    <string name="gestures_title">Gestures</string>
+    <string name="gestures_body">✋⬆  Move your hand up → next video\n✋⬇  Move your hand down → previous video\n✊  Make a fist → pause / play</string>
+    <string name="gestures_tip">Tip: prop the phone up, keep your hand 30–60 cm from the front camera, and use good light.</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="sensitivity_label">Sensitivity: %1$d / 10</string>
+    <string name="sensitivity_help">Higher = a smaller hand movement is enough.</string>
+    <string name="fist_switch">Fist to pause / play</string>
+    <string name="all_apps_switch">Also work in Reels, Shorts and other apps</string>
+
+    <string name="start">Start</string>
+    <string name="stop">Stop</string>
+    <string name="hint_setup">Finish the setup steps above to start.</string>
+    <string name="hint_ready">Tap Start, then open TikTok.</string>
+    <string name="hint_running">Running. Open TikTok and wave. Stop it here or from the notification.</string>
+
+    <string name="channel_name">Hand tracking</string>
+    <string name="notif_watching">Watching for your hand…</string>
+    <string name="notif_need_access">Turn on HandScroll in Accessibility settings.</string>
+    <string name="notif_last">Last gesture: %1$s</string>
+    <string name="g_next">Next ⬆</string>
+    <string name="g_prev">Previous ⬇</string>
+    <string name="g_pause">Pause / play ✊</string>
+
+    <string name="err_start">HandScroll couldn\'t start. Open the app and tap Start again.</string>
+    <string name="err_model">Hand model is missing. Rebuild the app with internet on.</string>
+    <string name="err_camera">Couldn\'t open the front camera. Close other camera apps and try again.</string>
+
+    <string name="accessibility_label">HandScroll</string>
+    <string name="accessibility_desc">Lets HandScroll swipe and tap for you when it sees a hand gesture. It does not read or collect what is on your screen; it only checks which app is open so it can stay inside TikTok.</string>
+</resources>
