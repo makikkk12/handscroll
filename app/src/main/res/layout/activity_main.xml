@@ -215,6 +215,13 @@
                     android:text="@string/fist_switch" />
 
                 <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/dotSwitch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/dot_switch" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/allAppsSwitch"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

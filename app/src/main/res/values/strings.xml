@@ -17,12 +17,13 @@
 
     <string name="gestures_title">Gestures</string>
     <string name="gestures_body">✋⬆  Move your hand up → next video\n✋⬇  Move your hand down → previous video\n✊  Make a fist → pause / play</string>
-    <string name="gestures_tip">Tip: prop the phone up, keep your hand 30–60 cm from the front camera, and use good light.</string>
+    <string name="gestures_tip">Tip: prop the phone up, keep your hand 30–60 cm from the front camera, and use good light. Watch the dot at the left edge: grey = no hand, green = hand seen, purple flash = gesture done.</string>
 
     <string name="settings_title">Settings</string>
     <string name="sensitivity_label">Sensitivity: %1$d / 10</string>
     <string name="sensitivity_help">Higher = a smaller hand movement is enough.</string>
     <string name="fist_switch">Fist to pause / play</string>
+    <string name="dot_switch">Show tracking dot (green = hand seen)</string>
     <string name="all_apps_switch">Also work in Reels, Shorts and other apps</string>
 
     <string name="start">Start</string>

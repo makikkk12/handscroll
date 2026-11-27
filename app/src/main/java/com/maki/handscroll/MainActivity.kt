@@ -93,6 +93,14 @@ class MainActivity : AppCompatActivity() {
             isChecked = prefs.fistPause
             setOnCheckedChangeListener { _, on -> prefs.fistPause = on }
         }
+        findViewById<MaterialSwitch>(R.id.dotSwitch).apply {
+            isChecked = prefs.showDot
+            setOnCheckedChangeListener { _, on ->
+                prefs.showDot = on
+                val access = ScrollAccessibilityService.instance
+                if (on && GestureService.isRunning) access?.showDot() else access?.hideDot()
+            }
+        }
         findViewById<MaterialSwitch>(R.id.allAppsSwitch).apply {
             isChecked = prefs.allApps
             setOnCheckedChangeListener { _, on -> prefs.allApps = on }

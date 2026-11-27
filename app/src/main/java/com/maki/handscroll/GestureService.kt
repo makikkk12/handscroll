@@ -66,6 +66,9 @@ class GestureService : LifecycleService() {
     private var lastTimestamp = 0L
 
     @Volatile
+    private var lastHandSeen = false
+
+    @Volatile
     private var closed = false
 
     private val powerManager by lazy { getSystemService(POWER_SERVICE) as PowerManager }
@@ -109,6 +112,7 @@ class GestureService : LifecycleService() {
         }
 
         isRunning = true
+        if (prefs.showDot) ScrollAccessibilityService.instance?.showDot()
         if (setupLandmarker()) startCamera()
         return START_NOT_STICKY
     }
@@ -125,9 +129,10 @@ class GestureService : LifecycleService() {
                 .setBaseOptions(base)
                 .setRunningMode(RunningMode.LIVE_STREAM)
                 .setNumHands(1)
-                .setMinHandDetectionConfidence(0.5f)
-                .setMinHandPresenceConfidence(0.5f)
-                .setMinTrackingConfidence(0.5f)
+                // Lower than the defaults so hands are still found in dim light or with blur.
+                .setMinHandDetectionConfidence(0.35f)
+                .setMinHandPresenceConfidence(0.35f)
+                .setMinTrackingConfidence(0.35f)
                 .setResultListener { result, _ -> onResult(result) }
                 .setErrorListener { e -> Log.e(TAG, "MediaPipe error", e) }
                 .build()
@@ -205,6 +210,11 @@ class GestureService : LifecycleService() {
             return
         }
         val hand = result.landmarks().firstOrNull()
+        val seen = hand != null
+        if (seen != lastHandSeen) {
+            lastHandSeen = seen
+            mainHandler.post { if (!closed) ScrollAccessibilityService.instance?.setHandSeen(seen) }
+        }
         val points = hand?.map { it.x() to it.y() }
         val gesture = detector.update(
             points,
@@ -232,6 +242,7 @@ class GestureService : LifecycleService() {
             Gesture.PAUSE -> { access.tapCenter(); getString(R.string.g_pause) }
         }
         buzz()
+        access.flashDot()
         updateNotification(getString(R.string.notif_last, label))
     }
 
@@ -291,6 +302,7 @@ class GestureService : LifecycleService() {
     override fun onDestroy() {
         closed = true
         isRunning = false
+        ScrollAccessibilityService.instance?.hideDot()
         super.onDestroy() // releases the camera
         val lm = landmarker
         landmarker = null

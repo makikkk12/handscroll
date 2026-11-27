@@ -11,15 +11,28 @@ android {
         applicationId = "com.maki.handscroll"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
+    }
+
+    // One fixed key for every build, so a newer APK installs over the old one
+    // (Android refuses updates signed with a different key).
+    signingConfigs {
+        create("handscroll") {
+            storeFile = file("handscroll-debug.jks")
+            storePassword = "handscroll"
+            keyAlias = "handscroll"
+            keyPassword = "handscroll"
+        }
     }
 
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("handscroll")
+        }
         release {
             isMinifyEnabled = false
-            // Signed with the debug key so the release APK installs without extra setup.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("handscroll")
         }
     }
 

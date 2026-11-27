@@ -54,8 +54,12 @@ It uses the front camera and Google's MediaPipe hand tracking, all on the phone.
 
 | Problem | Fix |
 |---|---|
+| "App blocked to protect your device" when installing | Play Store → profile → Play Protect → ⚙ → turn off **Scan apps with Play Protect**, install, then turn it back on. |
+| HandScroll is grey in Accessibility ("Controlled by restricted setting") | App info → ⋮ → **Allow restricted settings**, then switch it on. |
+| Misses your hand | Watch the dot at the left edge: grey = no hand seen, green = hand seen, purple flash = gesture done. If it stays grey, add light or move your hand closer/further. |
 | Nothing happens | Check that the notification says "Watching for your hand…". Make sure Accessibility is still on; some phones switch it off to save battery. |
 | Phone switches it off after a while | Settings → Apps → HandScroll → Battery → **Unrestricted** (Xiaomi/Oppo/Vivo/Realme: also allow **Autostart**). |
+| Updating | Builds from 1.1 on are signed with the same key (`app/handscroll-debug.jks`), so a new APK installs over the old one. Going from 1.0 to 1.1 needs one uninstall first. |
 | "Hand model is missing" | The first build didn't download the model. Build again with internet on, or download it yourself from the link in `app/build.gradle.kts` and save it as `app/src/main/assets/hand_landmarker.task`. |
 | Swipes the wrong way | Make sure the phone is upright (portrait). |
 

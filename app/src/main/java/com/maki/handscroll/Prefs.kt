@@ -20,6 +20,11 @@ class Prefs(context: Context) {
         get() = sp.getBoolean("fist_pause", true)
         set(v) = sp.edit().putBoolean("fist_pause", v).apply()
 
+    /** Small dot on screen showing whether a hand is being tracked. */
+    var showDot: Boolean
+        get() = sp.getBoolean("show_dot", true)
+        set(v) = sp.edit().putBoolean("show_dot", v).apply()
+
     /** How far the palm must travel, as a fraction of the camera frame height. */
     val swipeThreshold: Float
         get() = 0.30f - (sensitivity.coerceIn(1, 10) - 1) * 0.025f
