@@ -7,6 +7,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -26,3 +28,15 @@ jobs:
         with:
           name: HandScroll-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+
+      # Publishes a direct link you can open on your phone:
+      # https://github.com/<you>/handscroll/releases/latest/download/HandScroll.apk
+      - name: Publish APK download link
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk HandScroll.apk
+          gh release delete apk --yes --cleanup-tag || true
+          gh release create apk HandScroll.apk --title "HandScroll APK" \
+            --notes "Latest build. Open this on your Android phone and install HandScroll.apk." --latest
